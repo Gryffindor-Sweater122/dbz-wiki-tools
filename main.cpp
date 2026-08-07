@@ -25,7 +25,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC hdc = BeginPaint(hwnd, &ps);
-        TextOut(hdc, 50, 20, "Hello, Windows!", 15);
+        TextOut(hdc, 50, 20, "Welcome to DBZ Wiki Tools !", 15);
         EndPaint(hwnd, &ps);
         break;
     }
