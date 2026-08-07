@@ -5,7 +5,7 @@ OutFile "DBZWikiToolsInstaller.exe"
 InstallDir "$PROGRAMFILES\MyApp"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "license.txt"
+!insertmacro MUI_PAGE_LICENSE "LICENSE"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 
