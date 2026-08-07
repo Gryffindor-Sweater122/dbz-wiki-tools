@@ -1,22 +1,22 @@
-!define APP_NAME "DBZ Wiki Tools"
-!define APP_VERSION "1.0"
-!define APP_EXE "DBZWikiTools.exe"
+!include MUI2.nsh
 
-OutFile "${APP_NAME}_Setup_${APP_VERSION}.exe"
-InstallDir "$PROGRAMFILES\${APP_NAME}"
-RequestExecutionLevel admin
+Name "DBZ Wiki Tools Installer"
+OutFile "DBZWikiToolsInstaller.exe"
+InstallDir "$PROGRAMFILES\MyApp"
 
-Page directory
-Page instfiles
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_LICENSE "license.txt"
+!insertmacro MUI_PAGE_CUSTOMFUNCTION_PRE LaunchOAuthLogin
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_LANGUAGE "English"
 
 Section "Install"
     SetOutPath "$INSTDIR"
-    File "build\Release\${APP_EXE}"
-    CreateShortcut "$DESKTOP\${APP_NAME}.lnk" "$INSTDIR\${APP_EXE}"
+    File "DBZWikiTools.exe"
 SectionEnd
 
-Section "Uninstall"
-    Delete "$INSTDIR\${APP_EXE}"
-    Delete "$DESKTOP\${APP_NAME}.lnk"
-    RMDir "$INSTDIR"
-SectionEnd
+Function LaunchOAuthLogin
+    ExecWait '"$INSTDIR\OAuthHelper.exe"'
+FunctionEnd
