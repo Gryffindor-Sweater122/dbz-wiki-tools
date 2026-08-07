@@ -1,0 +1,1 @@
+# dbz-wiki-tools
